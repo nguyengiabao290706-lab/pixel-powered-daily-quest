@@ -12,7 +12,7 @@
 - [x] Focus buddy: animated pixel cat Mochi, break tips, XP-level unlocks and buddy picker
 - [x] Focus log: linked blocks/to-dos, manual add/edit/delete, daily tag stats and weekly chart
 - [x] Focus XP and Dashboard real-minute fallback rules
-- [ ] Refine Focus: deletable presets, two-panel log/week layout, integrated animated buddies named logically from the new artwork
+- [x] Refine Focus: deletable presets, two-panel log/week layout, integrated animated buddies with cute names matching the new artwork
 - [x] Schedule: dated plan, classes and exams in one data file
 - [ ] Backup: save and restore everything as a file, so a cleared browser doesn't wipe it
 - [ ] Publish the app

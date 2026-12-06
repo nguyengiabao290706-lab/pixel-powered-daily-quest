@@ -3,14 +3,13 @@ import { Clock3, Pencil, Plus, Trash2 } from "lucide-react";
 import { PixelTomato } from "@/components/focus/pixel-tomato";
 import { toast } from "sonner";
 
-import { ChunkyButton, Panel, XpBar, type Color } from "@/components/quest/parts";
+import { ChunkyButton, Panel } from "@/components/quest/parts";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useQuest } from "@/hooks/use-quest";
 import { focusedMinutes, type FocusSession, type FocusTag, type TimerMode } from "@/lib/focus";
 import { dateKey, keyToDate, weekDays } from "@/lib/quest";
 import { cn } from "@/lib/utils";
 
-const COLORS: Color[] = ["pink", "mint", "lavender", "butter"];
 const field = "h-11 w-full min-w-0 rounded-xl border-[3px] border-foreground bg-card px-3 outline-hidden focus:bg-butter/30";
 
 export function FocusLog() {
@@ -25,15 +24,9 @@ export function FocusLog() {
     minutes: focusedMinutes(state.focus.sessions.filter((session) => dateKey(new Date(session.startedAt)) === day)),
   }));
   const maxWeek = Math.max(25, ...week.map((day) => day.minutes));
-  const tagStats = state.focus.tags.map((tag) => ({
-    tag,
-    seconds: todaySessions.filter((session) => session.tagId === tag.id).reduce((sum, session) => sum + session.seconds, 0),
-  })).filter((item) => item.seconds > 0);
-  const maxTag = Math.max(25, ...tagStats.map((item) => Math.floor(item.seconds / 60)));
-
   return (
-    <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
-      <Panel title="Today's focus log" color="pink" aside={<span>{focusedMinutes(todaySessions)} min</span>}>
+    <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-2">
+      <Panel className="h-full" title="Today's focus log" color="pink" aside={<span>{focusedMinutes(todaySessions)} min</span>}>
         <ChunkyButton color="butter" className="mb-3 w-full" onClick={() => setAdding(true)}><Plus className="size-4" /> Add a session</ChunkyButton>
         {todaySessions.length === 0 ? (
           <div className="rounded-xl border-2 border-dashed border-foreground/40 p-5 text-center">
@@ -67,19 +60,7 @@ export function FocusLog() {
         )}
       </Panel>
 
-      <div className="grid gap-5">
-        <Panel title="Today by tag" color="mint">
-          {tagStats.length === 0 ? <p className="text-muted-foreground">Your tag colors will bloom here after your first session.</p> : (
-            <ul className="grid gap-3">
-              {tagStats.map((item, index) => {
-                const minutes = Math.floor(item.seconds / 60);
-                return <li key={item.tag.id}><div className="mb-1 flex justify-between"><span>{item.tag.name}</span><span className="font-display text-[9px]">{minutes} min</span></div><XpBar value={minutes} max={maxTag} label={`${item.tag.name} focus minutes`} color={COLORS[index % COLORS.length] ?? "pink"} /></li>;
-              })}
-            </ul>
-          )}
-        </Panel>
-
-        <Panel title="Focus this week" color="lavender">
+      <Panel className="h-full" title="Focus this week" color="lavender">
           <div className="grid h-36 grid-cols-7 items-end gap-2 border-b-[3px] border-foreground pt-5">
             {week.map((item) => (
               <div key={item.day} className={cn("flex h-full items-end justify-center rounded-t-md", item.day === today && "bg-butter/50")} title={`${item.minutes} focused minutes`}>
@@ -92,8 +73,7 @@ export function FocusLog() {
           <div className="mt-1 grid grid-cols-7 gap-2 text-center font-display text-[7px]">
             {week.map((item) => <span key={item.day}>{keyToDate(item.day).toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2)}</span>)}
           </div>
-        </Panel>
-      </div>
+      </Panel>
 
       {adding && <SessionDialog key="add" session={null} tags={state.focus.tags} today={today} onClose={() => setAdding(false)} onSave={(entry) => { saveFocusSession(entry); setAdding(false); toast("Session added. Nice work!"); }} />}
       {editing && <SessionDialog key={editing.id} session={editing} tags={state.focus.tags} today={today} onClose={() => setEditing(null)} onSave={(entry) => { saveFocusSession(entry, editing.id); setEditing(null); toast("Session updated"); }} />}

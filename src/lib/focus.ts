@@ -67,12 +67,22 @@ export function defaultFocus(): FocusData {
   };
 }
 
+export function withoutFocusTag(focus: FocusData, tagId: string): FocusData {
+  if (focus.tags.length <= 1 || !focus.tags.some((tag) => tag.id === tagId)) return focus;
+  const tags = focus.tags.filter((tag) => tag.id !== tagId);
+  return {
+    ...focus,
+    tags,
+    selectedTag: focus.selectedTag === tagId ? (tags[0]?.id ?? "law") : focus.selectedTag,
+  };
+}
+
 export const BUDDY_UNLOCKS: Array<{ id: Buddy; name: string; xp: number }> = [
   { id: "cat", name: "Mochi", xp: 0 },
-  { id: "bunny", name: "Bunny", xp: 100 },
-  { id: "frog", name: "Frog", xp: 300 },
-  { id: "duck", name: "Duck", xp: 600 },
-  { id: "bear", name: "Bear", xp: 1000 },
+  { id: "bunny", name: "Momo", xp: 100 },
+  { id: "frog", name: "Nibbles", xp: 300 },
+  { id: "duck", name: "Puddles", xp: 600 },
+  { id: "bear", name: "Toastie", xp: 1000 },
 ];
 
 export const BREAK_TIPS = [

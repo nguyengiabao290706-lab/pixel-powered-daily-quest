@@ -13,6 +13,7 @@ import {
   resumeTimer,
   startTimer,
   suggestedBlockStatus,
+  withoutFocusTag,
   type FocusSession,
 } from "@/lib/focus";
 import { DEFAULT_STATE, blocksForDay, parseState, setBlockStatus, totalXp, weekMinutes, type QuestState } from "@/lib/quest";
@@ -38,6 +39,21 @@ describe("Focus presets", () => {
 
   it("loads older quest saves with the default Focus setup", () => {
     expect(parseState(JSON.stringify({ version: 2, log: {} })).focus).toEqual(defaultFocus());
+  });
+});
+
+describe("Focus preset deletion", () => {
+  it("selects another preset and preserves every past session", () => {
+    const focus = { ...defaultFocus(), selectedTag: "kdoe408", sessions: [session(1500)] };
+    const next = withoutFocusTag(focus, "kdoe408");
+    expect(next.tags.some((tag) => tag.id === "kdoe408")).toBe(false);
+    expect(next.selectedTag).toBe("law");
+    expect(next.sessions).toEqual(focus.sessions);
+  });
+
+  it("keeps the last remaining preset available for the timer", () => {
+    const focus = { ...defaultFocus(), tags: [defaultFocus().tags[0]!], selectedTag: "law" };
+    expect(withoutFocusTag(focus, "law")).toBe(focus);
   });
 });
 

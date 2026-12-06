@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Heart } from "lucide-react";
-import { PixelTomato } from "@/components/focus/pixel-tomato";
 
 import { FocusLog } from "@/components/focus/log";
 import { FocusTimer } from "@/components/focus/timer";
@@ -28,12 +26,7 @@ function Focus() {
   const buddyName = BUDDY_UNLOCKS.find((buddy) => buddy.id === state.focus.buddy)?.name ?? "Mochi";
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <PageTitle title={`Focus with ${buddyName}`} sub="A cozy little corner for one thing at a time. Pausing is always okay." />
-        <div className="chunky-sm gloss flex items-center gap-2 bg-butter px-3 py-2 font-display text-[9px] uppercase">
-          <PixelTomato aria-hidden className="size-5" /> 5 min = 1 XP <Heart aria-hidden className="size-4 fill-pink" />
-        </div>
-      </div>
+      <PageTitle title={`Focus with ${buddyName}`} sub="A cozy little corner for one thing at a time. Pausing is always okay." />
       <FocusTimer />
       <FocusLog />
     </>

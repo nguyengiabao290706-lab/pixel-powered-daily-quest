@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import { cloudStore } from "@/lib/quest-cloud";
 import type { FocusData, FocusSession, FocusTag } from "@/lib/focus";
+import { withoutFocusTag } from "@/lib/focus";
 import { equal, hasProgress, mergeProgress, syncProgress } from "@/lib/quest-sync";
 
 import {
@@ -94,6 +95,7 @@ interface QuestContextValue {
   saveFocusSession: (entry: Omit<FocusSession, "id">, id?: string) => string;
   removeFocusSession: (id: string) => void;
   saveFocusTag: (tag: FocusTag) => void;
+  removeFocusTag: (id: string) => void;
   setFocusPreference: (patch: Partial<Pick<FocusData, "autoBreak" | "autoFocus" | "buddy" | "selectedTag">>) => void;
   markBlock: (day: string, block: TimeBlock, status: "done" | "partial") => void;
   claimReward: (day: string) => void;
@@ -422,6 +424,9 @@ export function QuestProvider({
             selectedTag: tag.id,
           },
         }));
+      },
+      removeFocusTag(id) {
+        setState((s) => ({ ...s, focus: withoutFocusTag(s.focus, id) }));
       },
       setFocusPreference(patch) {
         setState((s) => ({ ...s, focus: { ...s.focus, ...patch } }));

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellRing, Coffee, Pencil, Pause, Play, Settings2, Square, TimerReset } from "lucide-react";
+import { Bell, BellRing, Coffee, Pencil, Pause, Play, Settings2, Square, TimerReset, Trash2 } from "lucide-react";
 import { PixelTomato } from "@/components/focus/pixel-tomato";
 import { toast } from "sonner";
 
-import { BuddyPanel } from "@/components/focus/buddy";
+import { BuddyPicker, BuddyStage } from "@/components/focus/buddy";
 import { ChunkyButton } from "@/components/quest/parts";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useQuest } from "@/hooks/use-quest";
@@ -34,7 +34,7 @@ const field = "h-11 w-full min-w-0 rounded-xl border-[3px] border-foreground bg-
 type Popup = { title: string; text: string; action: "break" | "focus" | null } | null;
 
 export function FocusTimer() {
-  const { state, today, saveFocusSession, saveFocusTag, setFocusPreference, markBlock } = useQuest();
+  const { state, today, saveFocusSession, saveFocusTag, removeFocusTag, setFocusPreference, markBlock } = useQuest();
   const [timer, setTimer] = useState<TimerState | null>(null);
   const [ready, setReady] = useState(false);
   const [now, setNow] = useState(0);
@@ -175,7 +175,7 @@ export function FocusTimer() {
       notify("Break complete", "A fresh little focus session is ready when you are.");
       if (state.focus.autoFocus) startFocus();
       else setTimer(null);
-      setPopup({ title: "Welcome back!", text: state.focus.autoFocus ? "Mochi has started the next focus with you." : "Ready for another gentle focus session?", action: state.focus.autoFocus ? null : "focus" });
+      setPopup({ title: "Welcome back!", text: state.focus.autoFocus ? "Your buddy has started the next focus with you." : "Ready for another gentle focus session?", action: state.focus.autoFocus ? null : "focus" });
     }
     setNow(at);
   }, [activeTag?.name, completed, saveFocusSession, startFocus, state.focus.autoBreak, state.focus.autoFocus]);
@@ -225,8 +225,7 @@ export function FocusTimer() {
 
   return (
     <>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)]">
-        <section className="chunky overflow-hidden bg-card">
+      <section className="chunky overflow-hidden bg-card">
           <header className="gloss flex items-center justify-between border-b-[3px] border-foreground bg-blush px-4 py-3">
             <h2 className="flex items-center gap-2 font-heading text-xl font-bold"><PixelTomato className="size-5" /> Focus timer</h2>
             <button type="button" onClick={() => void askNotifications()} disabled={notificationPermission === "unsupported"} className="inline-flex items-center gap-1.5 rounded-lg border-2 border-foreground bg-card px-2 py-1 text-sm" title="Browser notifications">
@@ -247,7 +246,9 @@ export function FocusTimer() {
             <button type="button" disabled={!!timer} onClick={() => setPresetOpen(true)} className="mx-auto mt-2 flex items-center gap-1.5 rounded-md px-2 py-1 text-base text-muted-foreground underline decoration-dotted underline-offset-4 disabled:opacity-50"><Settings2 className="size-4" /> Edit {selectedTag.name} preset</button>
             <p className="mt-1 text-center text-base text-muted-foreground">{selectedTag.focus} focus · {selectedTag.shortBreak} short · {selectedTag.longBreak} long</p>
 
-            <div className="chunky relative mt-4 bg-foreground p-4 text-center text-card sm:p-6">
+            <BuddyStage buddy={state.focus.buddy} timer={timer} celebration={celebration} completedSessions={completed} />
+
+            <div className="chunky relative mx-auto mt-4 max-w-2xl bg-foreground p-4 text-center text-card sm:p-6">
               <p className="font-display text-[9px] uppercase text-butter">{phaseName}</p>
               <p role="timer" aria-live="off" className="mt-3 font-display text-4xl tracking-wider sm:text-5xl">{formatTimer(shownMs)}</p>
               <div className="mt-5 grid grid-cols-12 gap-1" role="progressbar" aria-label="Timer progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
@@ -275,11 +276,9 @@ export function FocusTimer() {
               <SwitchRow label="Auto-start break" checked={state.focus.autoBreak} onChange={(checked) => setFocusPreference({ autoBreak: checked })} />
               <SwitchRow label="Auto-start next focus" checked={state.focus.autoFocus} onChange={(checked) => setFocusPreference({ autoFocus: checked })} />
             </div>
+            <BuddyPicker xp={totalXp(state)} buddy={state.focus.buddy} onSelect={(buddy) => setFocusPreference({ buddy })} />
           </div>
-        </section>
-
-        <BuddyPanel xp={totalXp(state)} buddy={state.focus.buddy} timer={timer} celebration={celebration} completedSessions={completed} onSelect={(buddy) => setFocusPreference({ buddy })} />
-      </div>
+      </section>
 
       {suggestion && linkedTarget && (
         <div className="chunky-sm mt-4 flex flex-wrap items-center justify-between gap-3 bg-butter p-4" role="status">
@@ -304,7 +303,7 @@ export function FocusTimer() {
         </DialogContent>
       </Dialog>
 
-      {presetOpen && <PresetDialog key={selectedTag.id} tag={selectedTag} onClose={() => setPresetOpen(false)} onSave={(tag) => { saveFocusTag(tag); setPresetOpen(false); toast("Preset saved"); }} />}
+      {presetOpen && <PresetDialog key={selectedTag.id} tag={selectedTag} canDelete={state.focus.tags.length > 1} onClose={() => setPresetOpen(false)} onDelete={() => { removeFocusTag(selectedTag.id); setPresetOpen(false); toast("Preset deleted. Past sessions are still here."); }} onSave={(tag) => { saveFocusTag(tag); setPresetOpen(false); toast("Preset saved"); }} />}
       {newTagOpen && <PresetDialog key="new" tag={null} onClose={() => setNewTagOpen(false)} onSave={(tag) => { saveFocusTag(tag); setNewTagOpen(false); toast(`${tag.name} is ready!`); }} />}
     </>
   );
@@ -314,7 +313,7 @@ function SwitchRow({ label, checked, onChange }: { label: string; checked: boole
   return <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex min-h-12 items-center justify-between gap-2 rounded-xl border-2 border-foreground/40 bg-folder px-3 text-left"><span>{label}</span><span className={cn("relative h-7 w-12 shrink-0 rounded-full border-2 border-foreground", checked ? "bg-mint" : "bg-card")}><span className={cn("absolute left-0.5 top-0.5 size-4 rounded-full border-2 border-foreground bg-butter transition-transform", checked && "translate-x-5")} /></span></button>;
 }
 
-function PresetDialog({ tag, onClose, onSave }: { tag: FocusTag | null; onClose: () => void; onSave: (tag: FocusTag) => void }) {
+function PresetDialog({ tag, canDelete = true, onClose, onDelete, onSave }: { tag: FocusTag | null; canDelete?: boolean; onClose: () => void; onDelete?: () => void; onSave: (tag: FocusTag) => void }) {
   const [name, setName] = useState(tag?.name ?? "");
   const [focus, setFocus] = useState(tag?.focus ?? 25);
   const [shortBreak, setShortBreak] = useState(tag?.shortBreak ?? 5);
@@ -324,6 +323,9 @@ function PresetDialog({ tag, onClose, onSave }: { tag: FocusTag | null; onClose:
     {!tag && <label className="grid gap-1"><span>Tag name</span><input autoFocus required maxLength={40} value={name} onChange={(event) => setName(event.target.value)} className={field} placeholder="e.g. Thesis" /></label>}
     <div className="grid grid-cols-3 gap-2"><label className="grid gap-1"><span>Focus min</span><input aria-label="Focus minutes" type="number" min={1} max={240} required value={focus} onChange={(event) => setFocus(Number(event.target.value))} className={field} /></label><label className="grid gap-1"><span>Short min</span><input aria-label="Short break minutes" type="number" min={1} max={120} required value={shortBreak} onChange={(event) => setShortBreak(Number(event.target.value))} className={field} /></label><label className="grid gap-1"><span>Long min</span><input aria-label="Long break minutes" type="number" min={1} max={180} required value={longBreak} onChange={(event) => setLongBreak(Number(event.target.value))} className={field} /></label></div>
     <label className="grid gap-1"><span>Timer mode</span><select value={mode} onChange={(event) => setMode(event.target.value as TimerMode)} className={field}><option value="pomodoro">Pomodoro</option><option value="stopwatch">Stopwatch</option></select></label>
-    <DialogFooter><ChunkyButton color="card" onClick={onClose}>Cancel</ChunkyButton><ChunkyButton color="mint" type="submit"><Pencil className="size-4" /> Save preset</ChunkyButton></DialogFooter>
+    <DialogFooter className="gap-2 sm:justify-between">
+      {tag && onDelete ? <ChunkyButton color="pink" disabled={!canDelete} title={canDelete ? "Delete this preset" : "Keep at least one preset"} onClick={() => { if (window.confirm(`Delete the ${tag.name} preset? Past focus sessions will stay in your log.`)) onDelete(); }}><Trash2 className="size-4" /> Delete preset</ChunkyButton> : <span />}
+      <div className="flex flex-wrap justify-end gap-2"><ChunkyButton color="card" onClick={onClose}>Cancel</ChunkyButton><ChunkyButton color="mint" type="submit"><Pencil className="size-4" /> Save preset</ChunkyButton></div>
+    </DialogFooter>
   </form></DialogContent></Dialog>;
 }
