@@ -43,17 +43,17 @@ export const focusDataSchema = z.object({
   autoBreak: z.boolean().default(true),
   autoFocus: z.boolean().default(false),
   buddy: z.enum(BUDDIES).default("cat"),
-  selectedTag: z.string().default("law"),
+  selectedTag: z.string().default("study"),
 });
 
 export const DEFAULT_TAGS: FocusTag[] = [
-  { id: "law", name: "Law", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
-  { id: "kdoe408", name: "KDOE408", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
-  { id: "kdoe402", name: "KDOE402", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
-  { id: "kdoe305", name: "KDOE305", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
+  { id: "study", name: "Study", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
   { id: "project", name: "Project", focus: 45, shortBreak: 10, longBreak: 20, mode: "pomodoro" },
-  { id: "reading", name: "Reading", focus: 25, shortBreak: 5, longBreak: 15, mode: "stopwatch" },
+  { id: "random", name: "Random", focus: 25, shortBreak: 5, longBreak: 15, mode: "pomodoro" },
 ];
+
+/** Presets older saves may still carry. They are swapped for the three current ones on load. */
+export const LEGACY_TAG_IDS = ["law", "kdoe408", "kdoe402", "kdoe305", "reading"] as const;
 
 export type FocusData = z.infer<typeof focusDataSchema>;
 export function defaultFocus(): FocusData {
@@ -63,7 +63,7 @@ export function defaultFocus(): FocusData {
     autoBreak: true,
     autoFocus: false,
     buddy: "cat",
-    selectedTag: "law",
+    selectedTag: "study",
   };
 }
 
@@ -73,7 +73,22 @@ export function withoutFocusTag(focus: FocusData, tagId: string): FocusData {
   return {
     ...focus,
     tags,
-    selectedTag: focus.selectedTag === tagId ? (tags[0]?.id ?? "law") : focus.selectedTag,
+    selectedTag: focus.selectedTag === tagId ? (tags[0]?.id ?? "study") : focus.selectedTag,
+  };
+}
+
+/**
+ * Older saves carried the subject presets (Law, KDOE408...). The Focus tab now offers exactly
+ * Study, Project and Random, so those are swapped in while any tag the user made by hand is kept.
+ * Past sessions are never touched — they keep their own tag id.
+ */
+export function withFocusTags(focus: FocusData): FocusData {
+  if (!focus.tags.some((tag) => (LEGACY_TAG_IDS as readonly string[]).includes(tag.id))) return focus;
+  const tags = [...DEFAULT_TAGS.map((tag) => ({ ...tag })), ...focus.tags.filter((tag) => !(LEGACY_TAG_IDS as readonly string[]).includes(tag.id))];
+  return {
+    ...focus,
+    tags,
+    selectedTag: tags.some((tag) => tag.id === focus.selectedTag) ? focus.selectedTag : (tags[0]?.id ?? "study"),
   };
 }
 

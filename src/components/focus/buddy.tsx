@@ -43,7 +43,6 @@ export function BuddyStage({
   const working = timer?.phase === "focus" && timer.status === "running";
   const name = buddyName(buddy);
   const tip = BREAK_TIPS[completedSessions % BREAK_TIPS.length] ?? BREAK_TIPS[0];
-  const speech = paused ? "Oh! Should we stretch or keep going?" : onBreak ? "Rest is part of the quest. I'll nap too." : working ? "I'm focusing with you. One pixel at a time!" : "Ready when you are. Tiny steps count!";
 
   return (
     <div className="text-center">
@@ -56,7 +55,6 @@ export function BuddyStage({
         </div>
       </div>
       <p className="mt-1 font-display text-[10px]">{name}</p>
-      <p role="status" className="mx-auto mt-2 max-w-md rounded-xl border-2 border-dashed border-foreground/40 bg-folder px-3 py-2 text-lg leading-tight">{speech}</p>
       {working && <p className="mt-2 inline-flex items-center gap-2 text-base text-muted-foreground"><BookOpen className="size-4" /> {name} is keeping you company</p>}
       {onBreak && (
         <div className="mx-auto mt-3 max-w-md rounded-xl border-[3px] border-foreground bg-butter/70 p-3 text-left">

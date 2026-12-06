@@ -82,7 +82,7 @@ export function FocusLog() {
 }
 
 function SessionDialog({ session, tags, today, onClose, onSave }: { session: FocusSession | null; tags: FocusTag[]; today: string; onClose: () => void; onSave: (entry: Omit<FocusSession, "id">) => void }) {
-  const [tagId, setTagId] = useState(session?.tagId ?? tags[0]?.id ?? "law");
+  const [tagId, setTagId] = useState(session?.tagId ?? tags[0]?.id ?? "study");
   const [minutes, setMinutes] = useState(Math.max(1, Math.floor((session?.seconds ?? 1500) / 60)));
   const [time, setTime] = useState(session ? new Date(session.startedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
   const [mode, setMode] = useState<TimerMode>(session?.mode ?? "pomodoro");
