@@ -150,8 +150,8 @@ const TABS = [
   { to: "/dashboard", label: "Dashboard", Icon: ChartColumn, bg: "bg-mint", edge: "border-b-mint" },
   { to: "/stamps", label: "Stamp Book", Icon: Stamp, bg: "bg-butter", edge: "border-b-butter" },
   {
-    to: "/journal",
-    label: "Journal",
+    to: "/notebook",
+    label: "Notebook",
     Icon: NotebookPen,
     bg: "bg-lavender",
     edge: "border-b-lavender",

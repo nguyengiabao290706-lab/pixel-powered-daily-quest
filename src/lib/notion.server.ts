@@ -1,5 +1,14 @@
 // Talks to the owner's Notion through the Lovable connector gateway. Server only.
-import { ROOT, fromNotionBlock, toNotionBlock, toRichText, type NoteBlock, type PageInfo, type SaveOp } from "./notebook";
+import {
+  ROOT,
+  fromNotionBlock,
+  toNotionBlock,
+  toRichText,
+  type NoteBlock,
+  type PageInfo,
+  type PageMeta,
+  type SaveOp,
+} from "./notebook";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/notion/v1";
 const VERSION = "2025-09-03";
@@ -84,11 +93,6 @@ export async function listPages(): Promise<PageInfo[]> {
     cursor = text(res["next_cursor"]);
   }
   return pages;
-}
-
-export interface PageMeta extends PageInfo {
-  url: string;
-  editedBy: string;
 }
 
 export async function getPage(id: string): Promise<PageMeta> {
@@ -176,11 +180,11 @@ export async function applyPlan(pageId: string, ops: SaveOp[], expected: string,
   return { status: "saved", created: made, edited: page?.edited ?? expected };
 }
 
-export async function createPage(parentId: string | null, title: string): Promise<PageMeta> {
+export async function createPage(parentId: string, title: string): Promise<PageMeta> {
   const page = await notion("/pages", {
     method: "POST",
     body: {
-      parent: parentId ? { type: "page_id", page_id: parentId } : { type: "workspace", workspace: true },
+      parent: { type: "page_id", page_id: parentId },
       properties: { title: { title: toRichText([{ text: title }]) } },
     },
   });

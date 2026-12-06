@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as StampsRouteImport } from './routes/stamps'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const JournalRoute = JournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotebookRoute = NotebookRouteImport.update({
+  id: '/notebook',
+  path: '/notebook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StampsRoute = StampsRouteImport.update({
   id: '/stamps',
   path: '/stamps',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/journal': typeof JournalRoute
+  '/notebook': typeof NotebookRoute
   '/stamps': typeof StampsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/journal': typeof JournalRoute
+  '/notebook': typeof NotebookRoute
   '/stamps': typeof StampsRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/journal': typeof JournalRoute
+  '/notebook': typeof NotebookRoute
   '/stamps': typeof StampsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/journal' | '/stamps'
+  fullPaths: '/' | '/dashboard' | '/journal' | '/notebook' | '/stamps'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/journal' | '/stamps'
-  id: '__root__' | '/' | '/dashboard' | '/journal' | '/stamps'
+  to: '/' | '/dashboard' | '/journal' | '/notebook' | '/stamps'
+  id: '__root__' | '/' | '/dashboard' | '/journal' | '/notebook' | '/stamps'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
   JournalRoute: typeof JournalRoute
+  NotebookRoute: typeof NotebookRoute
   StampsRoute: typeof StampsRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notebook': {
+      id: '/notebook'
+      path: '/notebook'
+      fullPath: '/notebook'
+      preLoaderRoute: typeof NotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stamps': {
       id: '/stamps'
       path: '/stamps'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
   JournalRoute: JournalRoute,
+  NotebookRoute: NotebookRoute,
   StampsRoute: StampsRoute,
 }
 export const routeTree = rootRouteImport

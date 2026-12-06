@@ -571,6 +571,11 @@ export interface PageInfo {
   created: string;
 }
 
+export interface PageMeta extends PageInfo {
+  url: string;
+  editedBy: string;
+}
+
 /** Top-level pages are notebooks; pages inside them are listed oldest first, like chapters. */
 export function buildShelf(pages: PageInfo[]): { roots: PageInfo[]; childrenOf: Map<string, PageInfo[]> } {
   const ids = new Set(pages.map((p) => p.id));

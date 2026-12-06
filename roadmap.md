@@ -4,6 +4,8 @@
 - [x] Dashboard: weekly chart, subject progress, habit grid, XP and level
 - [x] Stamp Book: calendar, stamps, soft streak with grace tokens
 - [x] Journal: envelopes for daily notes and letters to future me
+- [ ] Replace Journal with a cute Notion-synced Notebook: page tree, search, create/rename/delete, rich block editor, autosave and conflict handling
+- [ ] Default new Notebook pages to the Notion page “Daily Quest Notebook”
 - [x] Schedule: dated plan, classes and exams in one data file
 - [ ] Backup: save and restore everything as a file, so a cleared browser doesn't wipe it
 - [ ] Publish the app

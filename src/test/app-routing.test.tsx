@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("has a Notebook page and keeps the old Journal page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/notebook").at(-1)?.routeId).toBe("/notebook");
+    expect(router.matchRoutes("/journal").at(-1)?.routeId).toBe("/journal");
+  });
 });

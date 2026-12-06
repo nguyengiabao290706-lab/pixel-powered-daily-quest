@@ -64,7 +64,7 @@ export const saveNote = createServerFn({ method: "POST" })
 
 export const createNote = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ parentId: notionId.nullable(), title }).parse(d))
+  .inputValidator((d) => z.object({ parentId: notionId, title: title.refine((v) => v.length > 0, "Title is required") }).parse(d))
   .handler(async ({ data, context }) => {
     await requireOwner(context);
     return guarded(() => createPage(data.parentId, data.title));
