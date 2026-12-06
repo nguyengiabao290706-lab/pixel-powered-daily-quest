@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard | Daily Quest" },
+      { title: "Dashboard | Beo's Daily Space" },
       { name: "description", content: "This week's study and project minutes, subject progress, habits, XP and level." },
-      { property: "og:title", content: "Dashboard | Daily Quest" },
+      { property: "og:title", content: "Dashboard | Beo's Daily Space" },
       { property: "og:description", content: "This week's study and project minutes, subject progress, habits, XP and level." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

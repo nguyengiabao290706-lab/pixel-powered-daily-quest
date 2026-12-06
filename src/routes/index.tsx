@@ -56,12 +56,12 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Today | Daily Quest" },
+      { title: "Today | Beo's Daily Space" },
       {
         name: "description",
         content: "Your time blocks, habits, mood and exam countdowns for today. Earn XP and grow your plant.",
       },
-      { property: "og:title", content: "Today | Daily Quest" },
+      { property: "og:title", content: "Today | Beo's Daily Space" },
       {
         property: "og:description",
         content: "Your time blocks, habits, mood and exam countdowns for today. Earn XP and grow your plant.",

@@ -20,6 +20,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { BackupButtons } from "../components/quest/backup";
+import { SoundMenu } from "../components/quest/sound-menu";
 import { QuestProvider } from "../hooks/use-quest";
 import { cn } from "../lib/utils";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -92,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Daily Quest" },
+      { title: "Beo's Daily Space" },
       {
         name: "description",
         content: "A cozy daily planner and habit tracker that feels like a 2000s browser game.",
@@ -100,8 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Lovable" },
       { name: "theme-color", content: "#f7b3d2" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "Daily Quest" },
-      { property: "og:title", content: "Daily Quest" },
+      { name: "apple-mobile-web-app-title", content: "Beo's Daily Space" },
+      { property: "og:title", content: "Beo's Daily Space" },
       {
         property: "og:description",
         content: "A cozy daily planner and habit tracker that feels like a 2000s browser game.",
@@ -115,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icon-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -238,15 +239,16 @@ function RootComponent() {
       <QuestProvider key={user?.id ?? "local"} user={user} authReady={authReady}>
         <header className="mx-auto flex max-w-5xl items-center gap-3 px-4 pt-5">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <span className="chunky-sm gloss grid size-11 shrink-0 place-items-center bg-pink">
-              <Star aria-hidden className="size-6 fill-butter" strokeWidth={2.5} />
+            <span className="chunky-sm gloss grid size-11 shrink-0 place-items-center overflow-hidden bg-pink">
+              <img src="/icon-192.png" alt="" className="size-full object-cover" />
             </span>
-            <span className="truncate font-heading text-2xl font-bold leading-none tracking-normal sm:text-3xl">
-              Daily Quest
+            <span className="font-heading text-xl font-bold leading-tight tracking-normal sm:text-3xl">
+              Beo's Daily Space
             </span>
           </Link>
           <BackupButtons />
           <CloudAccount />
+          <SoundMenu />
         </header>
 
         <Folder>

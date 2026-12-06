@@ -13,9 +13,9 @@ export const Route = createFileRoute("/stamps")({
   },
   head: () => ({
     meta: [
-      { title: "Stamp Book | Daily Quest" },
+      { title: "Stamp Book | Beo's Daily Space" },
       { name: "description", content: "Collect a stamp for every good day and watch your soft streak grow." },
-      { property: "og:title", content: "Stamp Book | Daily Quest" },
+      { property: "og:title", content: "Stamp Book | Beo's Daily Space" },
       { property: "og:description", content: "Collect a stamp for every good day and watch your soft streak grow." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

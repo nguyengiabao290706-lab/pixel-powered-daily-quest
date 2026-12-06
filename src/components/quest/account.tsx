@@ -140,7 +140,7 @@ export function CloudAccount() {
                 ? "Two devices, one edit"
                 : user
                   ? "Your cloud account"
-                  : "Welcome to Daily Quest"}
+                  : "Welcome to Beo's Daily Space"}
           </DialogTitle>
           <DialogDescription className="font-sans text-lg">
             {migrationPending

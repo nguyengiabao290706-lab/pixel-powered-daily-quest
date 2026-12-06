@@ -9,9 +9,9 @@ import { BUDDY_UNLOCKS } from "@/lib/focus";
 export const Route = createFileRoute("/focus")({
   head: () => ({
     meta: [
-      { title: "Focus | Daily Quest" },
+      { title: "Focus | Beo's Daily Space" },
       { name: "description", content: "A cozy Pomodoro and stopwatch corner with Mochi, gentle breaks, focus logs and encouraging XP." },
-      { property: "og:title", content: "Focus with Mochi | Daily Quest" },
+      { property: "og:title", content: "Focus with Mochi | Beo's Daily Space" },
       { property: "og:description", content: "Focus beside a pixel buddy, take gentle breaks and collect XP for every five focused minutes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

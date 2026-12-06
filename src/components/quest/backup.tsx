@@ -25,7 +25,7 @@ export function BackupButtons() {
   const load = async (file: File) => {
     const text = await file.text();
     if (!window.confirm("Replace everything in this browser with this backup?")) return;
-    toast(restore(text) ? "Backup restored!" : "That file isn't a Daily Quest backup.");
+    toast(restore(text) ? "Backup restored!" : "That file isn't a Beo's Daily Space backup.");
   };
 
   const btn = "chunky-sm pressable gloss flex items-center gap-1.5 bg-mint px-2.5 py-1.5 font-display text-[9px]";

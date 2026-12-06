@@ -248,29 +248,18 @@ export function FocusTimer() {
 
             <BuddyStage buddy={state.focus.buddy} timer={timer} celebration={celebration} completedSessions={completed} />
 
-            <div className="chunky relative mx-auto mt-4 max-w-2xl bg-foreground p-4 text-center text-card sm:p-6">
-              <p className="font-display text-[9px] uppercase text-butter">{phaseName}</p>
-              <p role="timer" aria-live="off" className="mt-3 font-display text-4xl tracking-wider sm:text-5xl">{formatTimer(shownMs)}</p>
-              <div className="mt-5 grid grid-cols-12 gap-1" role="progressbar" aria-label="Timer progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-                {Array.from({ length: 24 }, (_, index) => <span key={index} className={cn("h-3 border-2", index < filled ? "border-butter bg-butter" : "border-card/40 bg-card/10")} />)}
-              </div>
-              <p className="mt-3 text-base text-card/80">{!timer ? `${completed % 4} of 4 focus sessions toward a long break` : timer.phase === "focus" ? `${completed % 4} of 4 focus sessions toward a long break` : "Breathe in, breathe out. You're doing beautifully."}</p>
+                        <div className="mt-2 text-center">
+              <p role="timer" aria-live="off" className="font-display text-5xl tracking-wider text-foreground sm:text-6xl">{formatTimer(shownMs)}</p>
+              {timer && (paused || timer.phase !== "focus") ? <p className="mt-1 text-base text-muted-foreground">{phaseName}</p> : null}
             </div>
 
-            <label className="mt-4 block">
-              <span className="mb-1.5 block font-display text-[8px] uppercase">What are you focusing on?</span>
-              <select disabled={!!timer} value={targetKey} onChange={(event) => setTargetKey(event.target.value)} className={field}>
-                <option value="">Anything lovely — no link</option>
-                <optgroup label="Today's study and projects">{blocks.map((block) => <option key={block.id} value={`block:${block.id}`}>{block.start} · {block.title}</option>)}</optgroup>
-                <optgroup label="Today's unchecked to-dos">{todos.map((todo) => <option key={todo.id} value={`todo:${todo.id}`}>{todo.text}</option>)}</optgroup>
-              </select>
-            </label>
+                      
 
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               {!timer || paused ? <ChunkyButton color="mint" className="min-w-32" onClick={paused ? () => setTimer(resumeTimer(timer, Date.now())) : startFocus}><Play className="size-4 fill-foreground" /> {paused ? "Resume" : "Start"}</ChunkyButton> : <ChunkyButton color="butter" className="min-w-32" onClick={() => setTimer(pauseTimer(timer, Date.now()))}><Pause className="size-4" /> Pause</ChunkyButton>}
               {timer && <ChunkyButton color="pink" onClick={stop}><Square className="size-4" /> Stop</ChunkyButton>}
             </div>
-            <p className="mt-3 text-center text-base text-muted-foreground">Pause anytime. No streaks to break, no guilt — just come back when you're ready.</p>
+           
 
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               <SwitchRow label="Auto-start break" checked={state.focus.autoBreak} onChange={(checked) => setFocusPreference({ autoBreak: checked })} />

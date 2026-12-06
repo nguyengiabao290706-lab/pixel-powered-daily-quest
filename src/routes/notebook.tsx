@@ -18,9 +18,9 @@ export const Route = createFileRoute("/notebook")({
   },
   head: () => ({
     meta: [
-      { title: "Notebook | Daily Quest" },
+      { title: "Notebook | Beo's Daily Space" },
       { name: "description", content: "Write and organize class notes in a cozy notebook that syncs with your Notion pages." },
-      { property: "og:title", content: "Notebook | Daily Quest" },
+      { property: "og:title", content: "Notebook | Beo's Daily Space" },
       { property: "og:description", content: "Write and organize class notes in a cozy notebook that syncs with your Notion pages." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,7 +52,7 @@ function Notebook() {
         <div className="chunky lined-paper bg-paper px-6 py-12 text-center">
           <span className="chunky gloss bob mx-auto grid size-20 place-items-center bg-lavender"><NotebookPen aria-hidden className="size-9" strokeWidth={2.5} /></span>
           <h2 className="mt-6 font-heading text-2xl font-bold">Bring your Notion notes in</h2>
-          <p className="mx-auto mt-2 max-w-md text-muted-foreground">Sign in to read, create and edit your shared Notion pages without leaving Daily Quest.</p>
+          <p className="mx-auto mt-2 max-w-md text-muted-foreground">Sign in to read, create and edit your shared Notion pages without leaving Beo's Daily Space.</p>
           <div className="mt-6 flex justify-center"><CloudAccount /></div>
         </div>
       </>
@@ -80,7 +80,7 @@ function Notebook() {
         <div className="chunky bg-pink/60 p-8 text-center">
           <Cloud aria-hidden className="mx-auto size-9" />
           <h2 className="mt-4 font-heading text-2xl font-bold">The Notion shelf couldn't open</h2>
-          <p className="mx-auto mt-2 max-w-lg text-muted-foreground">Check that this Daily Quest account owns the Notion connection, then try again.</p>
+          <p className="mx-auto mt-2 max-w-lg text-muted-foreground">Check that this Beo's Daily Space account owns the Notion connection, then try again.</p>
           <ChunkyButton color="card" className="mt-5" onClick={() => void pagesQuery.refetch()}><RefreshCw className="size-4" /> Try again</ChunkyButton>
         </div>
       ) : (

@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils";
 
 // Keep legacy saved ids working while the new artwork has its own identity.
 const BUDDY_ART: Record<Buddy, string> = {
-  cat: mochiCat.url,
-  bunny: momoBunny.url,
-  frog: nibblesHamster.url,
-  duck: puddlesDuck.url,
-  bear: toastieEggToast.url,
+    cat: "/mochi-cat.gif",
+  bunny: "/momo-bunny.gif",
+  frog: "/nibbles-hamster.gif",
+  duck: "/puddles-duck.gif",
+  bear: "/toastie-egg-toast.gif",
 };
 
 export function buddyName(buddy: Buddy): string {
