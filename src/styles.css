@@ -1,0 +1,351 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "VT323", ui-monospace, "Courier New", monospace;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-heading: "Fredoka", ui-rounded, "Trebuchet MS", sans-serif;
+  --color-pink: var(--pink);
+  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-butter: var(--butter);
+  --color-leaf: var(--leaf);
+  --color-blush: var(--blush);
+  --color-cocoa: var(--cocoa);
+  --color-seal: var(--seal);
+  --color-paper: var(--paper);
+  --color-folder: var(--folder);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* Cotton-candy pastels on a plum "ink" outline: soft, never neon. */
+  --pink: oklch(0.885 0.078 350);
+  --mint: oklch(0.925 0.072 165);
+  --lavender: oklch(0.885 0.062 300);
+  --butter: oklch(0.945 0.082 95);
+  --leaf: oklch(0.665 0.115 155);
+  --blush: oklch(0.875 0.07 18);
+  --cocoa: oklch(0.62 0.075 60);
+  --seal: oklch(0.55 0.16 25);
+  --paper: oklch(0.985 0.012 85);
+  --folder: oklch(0.98 0.02 87.5);
+  --background: oklch(0.962 0.022 320);
+  --foreground: oklch(0.335 0.062 305);
+  --card: oklch(0.992 0.008 95);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--pink);
+  --primary-foreground: var(--foreground);
+  --secondary: var(--mint);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.932 0.026 315);
+  --muted-foreground: oklch(0.465 0.05 305);
+  --accent: var(--butter);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.62 0.15 25);
+  --destructive-foreground: var(--foreground);
+  --border: var(--foreground);
+  --input: var(--foreground);
+  --ring: var(--seal);
+  --chart-1: var(--pink);
+  --chart-2: var(--mint);
+  --chart-3: var(--lavender);
+  --chart-4: var(--butter);
+  --chart-5: var(--seal);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--pink);
+  --sidebar-primary-foreground: var(--foreground);
+  --sidebar-accent: var(--butter);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--foreground);
+  --sidebar-ring: var(--seal);
+  --shadow-chunky: 0 5px 0 0 var(--foreground);
+  --shadow-chunky-sm: 0 3px 0 0 var(--foreground);
+  --google-surface: #ffffff;
+  --google-border: #747775;
+  --google-ink: #1f1f1f;
+}
+
+.google-sign-in {
+  background: var(--google-surface);
+  border: 1px solid var(--google-border);
+  color: var(--google-ink);
+  font-family: Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(
+        circle at 12% 8%,
+        color-mix(in oklab, var(--pink) 45%, transparent) 0,
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 88% 18%,
+        color-mix(in oklab, var(--mint) 45%, transparent) 0,
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at 50% 100%,
+        color-mix(in oklab, var(--butter) 50%, transparent) 0,
+        transparent 40%
+      ),
+      radial-gradient(
+        color-mix(in oklab, var(--foreground) 12%, transparent) 1.5px,
+        transparent 1.5px
+      );
+    background-size:
+      auto,
+      auto,
+      auto,
+      18px 18px;
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    line-height: 1.15;
+    min-height: 100vh;
+  }
+}
+
+/* Thick outline + hard drop shadow: the base of every card and button. */
+@utility chunky {
+  border: 3px solid var(--foreground);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-chunky);
+}
+
+@utility chunky-sm {
+  border: 3px solid var(--foreground);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-chunky-sm);
+}
+
+/* Buttons sink into their shadow when pressed. */
+@utility pressable {
+  cursor: pointer;
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    filter 120ms ease;
+  &:hover {
+    filter: brightness(1.04) saturate(1.06);
+  }
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 0 var(--foreground);
+  }
+  &:focus-visible {
+    outline: 3px dashed var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+/* Glossy highlight across the top half, the classic 2000s button shine. */
+@utility gloss {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, white 60%, transparent) 0%,
+    color-mix(in oklab, white 15%, transparent) 48%,
+    transparent 52%
+  );
+}
+
+@utility candy-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, white 45%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 200% 100%;
+  animation: candy 6s linear infinite;
+}
+
+@keyframes candy {
+  to {
+    background-position: -45px 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6) rotate(-8deg);
+  }
+  70% {
+    transform: scale(1.15) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@utility pop-in {
+  animation: pop-in 320ms ease-out;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@utility bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* Habit tap: chunky pixels fly out in stepped frames, like an old sprite animation. */
+@keyframes pixel-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@utility pixel-burst {
+  animation: pixel-burst 560ms steps(7) forwards;
+}
+
+@keyframes pixel-bounce {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility pixel-bounce {
+  animation: pixel-bounce 360ms steps(5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-burst,
+  .pixel-bounce,
+  .candy-stripes,
+  .pop-in,
+  .bob {
+    animation: none;
+  }
+}
+
+/* Reward unlock: chunky confetti squares fall in stepped frames. */
+@keyframes confetti-fall {
+  0% {
+    transform: translate(0, -20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--cx), 220px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@utility confetti {
+  animation: confetti-fall 1.6s steps(12) var(--cd, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Journal paper: lavender rules on warm cream. */
+@utility lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in oklab, var(--lavender) 70%, transparent) 31px,
+    color-mix(in oklab, var(--lavender) 70%, transparent) 32px
+  );
+  background-position-y: 8px;
+}
