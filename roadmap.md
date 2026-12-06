@@ -7,6 +7,11 @@
 - [x] Replace Journal with a cute Notion-synced Notebook: page tree, search, create/rename/delete, rich block editor, autosave and conflict handling
 - [ ] Default new Notebook pages to “Daily Quest Notebook” once that page is created and shared in Notion (the selector already prefers it)
 - [ ] Grant the user's Daily Quest account the owner role after their first sign-in; no personal account exists yet
+- [ ] Add Focus tab after Today with horizontally scrollable small-screen tabs
+- [ ] Focus timer: accurate persistent Pomodoro/Stopwatch, per-tag editable presets, phases, chimes, notifications and warm pause/stop behavior
+- [ ] Focus buddy: animated pixel cat, break tips, XP-level unlocks and buddy picker
+- [ ] Focus log: linked blocks/to-dos, manual add/edit/delete, daily tag stats and weekly chart
+- [ ] Focus XP and Dashboard real-minute fallback rules
 - [x] Schedule: dated plan, classes and exams in one data file
 - [ ] Backup: save and restore everything as a file, so a cleared browser doesn't wipe it
 - [ ] Publish the app
