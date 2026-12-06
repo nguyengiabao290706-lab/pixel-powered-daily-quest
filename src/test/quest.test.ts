@@ -134,11 +134,11 @@ describe("soft streak with grace tokens", () => {
 });
 
 describe("dashboard", () => {
-  it("counts study and project minutes, partial as half", () => {
+  it("uses planned minutes for done blocks and no fallback for partial blocks", () => {
     let s = setBlockStatus(DEFAULT_STATE, DAY, block("b3"), "done"); // 60 min study
-    s = setBlockStatus(s, DAY, block("b6"), "partial"); // 120 min project
+    s = setBlockStatus(s, DAY, block("b6"), "partial"); // no actual Focus session
     const tue = weekMinutes(s, DAY).find((d) => d.day === DAY);
-    expect(tue).toEqual({ day: DAY, study: 60, project: 60 });
+    expect(tue).toEqual({ day: DAY, study: 60, project: 0 });
   });
 
   it("tracks completed study blocks out of planned per subject", () => {

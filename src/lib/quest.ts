@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { CLASS_WEEKS, PLAN, SUBJECTS as SUBJECT_LIST, WEEKLY_CLASSES, type PlanBlock } from "@/data/schedule";
+import { defaultFocus, focusDataSchema, focusXp } from "@/lib/focus";
 
 // Pure rules for Daily Quest: no browser APIs here, so tests and SSR can import it.
 
@@ -84,6 +85,8 @@ const stateSchema = z.object({
   journal: z.array(journalEntrySchema).default([]),
   /** Activities added by hand on the Today timeline, by date. The schedule file is never changed. */
   extras: z.record(z.string(), z.array(blockSchema)).default({}),
+  /** Focus presets, buddies and completed session history. Running timers stay in localStorage. */
+  focus: focusDataSchema.default(defaultFocus()),
 });
 
 export type TimeBlock = z.infer<typeof blockSchema>;
@@ -101,6 +104,7 @@ export const DEFAULT_STATE: QuestState = {
   log: {},
   journal: [],
   extras: {},
+  focus: defaultFocus(),
 };
 
 /** A future letter stays sealed until its open-on day arrives. */
@@ -388,6 +392,7 @@ export function totalXp(state: QuestState): number {
     for (const t of day.todos ?? []) if (t.done) xp += TODO_XP;
     if (day.complete) xp += COMPLETE_DAY_XP;
   }
+  xp += focusXp(state.focus.sessions);
   return xp;
 }
 
@@ -461,15 +466,32 @@ export function streakInfo(log: QuestState["log"], today: string) {
 
 /* ---------- dashboard ---------- */
 
-/** Minutes completed per day this week. Done counts the whole block, partial counts half. */
+/**
+ * Actual Focus minutes win for a linked block. A done block is the fallback only when it has no
+ * linked Focus session, so planned and focused minutes can never be counted together.
+ */
 export function weekMinutes(state: QuestState, today: string) {
   return weekDays(today).map((day) => {
-    let study = 0;
-    let project = 0;
-    for (const b of Object.values(dayOf(state, day).blocks)) {
-      const mins = b.status === "done" ? b.minutes : b.status === "partial" ? Math.round(b.minutes / 2) : 0;
-      if (b.type === "study") study += mins;
-      if (b.type === "project") project += mins;
+    const blocks = blocksForDay(state, day);
+    const linked = new Set<string>();
+    let studySeconds = 0;
+    let projectSeconds = 0;
+    for (const session of state.focus.sessions) {
+      if (dateKey(new Date(session.startedAt)) !== day) continue;
+      const target = session.target;
+      const block = target?.kind === "block" ? blocks.find((b) => b.id === target.id) : undefined;
+      if (target?.kind === "block") linked.add(target.id);
+      const type = target?.blockType ?? block?.type;
+      if (type === "project" || (!type && session.tagId === "project")) projectSeconds += session.seconds;
+      else studySeconds += session.seconds;
+    }
+    let study = Math.floor(studySeconds / 60);
+    let project = Math.floor(projectSeconds / 60);
+    for (const [id, b] of Object.entries(dayOf(state, day).blocks)) {
+      if (b.status === "done" && !linked.has(id)) {
+        if (b.type === "study") study += b.minutes;
+        if (b.type === "project") project += b.minutes;
+      }
     }
     return { day, study, project };
   });

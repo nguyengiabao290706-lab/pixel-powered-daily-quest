@@ -15,6 +15,12 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
+  it("matches the Focus page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/focus").at(-1)?.routeId).toBe("/focus");
+  });
+
   it("has a Notebook page and keeps the old Journal page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

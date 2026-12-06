@@ -1,3 +1,4 @@
+import { defaultFocus } from "./focus";
 import { DEFAULT_STATE, parseState, type QuestState } from "./quest";
 
 export interface CloudProgress {
@@ -74,6 +75,7 @@ export function hasProgress(state: QuestState): boolean {
     Object.keys(state.log).length ||
     state.journal.length ||
     Object.keys(state.titles).length ||
-    Object.keys(state.extras).length
+    Object.keys(state.extras).length ||
+    !equal(state.focus, defaultFocus())
   );
 }

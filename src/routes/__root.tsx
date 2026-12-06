@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CloudAccount } from "@/components/quest/account";
 
 import { ChartColumn, NotebookPen, Stamp, Star, Sun } from "lucide-react";
+import { PixelTomato } from "@/components/focus/pixel-tomato";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -147,6 +148,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const TABS = [
   { to: "/", label: "Today", Icon: Sun, bg: "bg-pink", edge: "border-b-pink" },
+  { to: "/focus", label: "Focus", Icon: PixelTomato, bg: "bg-blush", edge: "border-b-blush" },
   { to: "/dashboard", label: "Dashboard", Icon: ChartColumn, bg: "bg-mint", edge: "border-b-mint" },
   { to: "/stamps", label: "Stamp Book", Icon: Stamp, bg: "bg-butter", edge: "border-b-butter" },
   {
@@ -165,7 +167,7 @@ function Folder({ children }: { children: ReactNode }) {
 
   return (
     <div className="mx-auto max-w-5xl px-3 pt-5 pb-10 sm:px-4">
-      <nav aria-label="Main" className="relative z-10 flex items-end gap-1 px-3 sm:gap-2 sm:px-5">
+      <nav aria-label="Main" className="relative z-10 flex items-end gap-1 overflow-x-auto px-3 pb-1 sm:gap-2 sm:px-5">
         {TABS.map((t) => {
           const on = t.to === active.to;
           return (
@@ -174,7 +176,7 @@ function Folder({ children }: { children: ReactNode }) {
               to={t.to}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "gloss relative -mb-[3px] flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-t-2xl border-[3px] border-foreground px-1 font-heading font-bold leading-none tracking-normal outline-offset-2 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-foreground sm:max-w-48 sm:flex-row sm:justify-center sm:gap-2 sm:px-3",
+                "gloss relative -mb-[3px] flex min-w-24 flex-1 shrink-0 flex-col items-center gap-1.5 rounded-t-2xl border-[3px] border-foreground px-2 font-heading font-bold leading-none tracking-normal outline-offset-2 focus-visible:outline-3 focus-visible:outline-dashed focus-visible:outline-foreground sm:max-w-44 sm:flex-row sm:justify-center sm:gap-2 sm:px-3",
                 t.bg,
                 on
                   ? cn("pt-3 pb-3 text-xs sm:pt-4 sm:text-base", t.edge)

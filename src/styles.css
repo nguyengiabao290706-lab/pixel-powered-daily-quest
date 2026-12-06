@@ -305,12 +305,22 @@
   animation: pixel-bounce 360ms steps(5);
 }
 
+@keyframes buddy-type {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-1deg); }
+}
+
+@utility buddy-type {
+  animation: buddy-type 900ms steps(2) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pixel-burst,
   .pixel-bounce,
   .candy-stripes,
   .pop-in,
-  .bob {
+  .bob,
+  .buddy-type {
     animation: none;
   }
 }

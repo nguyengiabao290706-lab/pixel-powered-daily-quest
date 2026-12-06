@@ -40,6 +40,16 @@ describe("safe cross-device progress", () => {
         .sort(),
     ).toEqual(["iphone", "mac"]);
   });
+  it("preserves Focus sessions added independently on two devices", () => {
+    const local = base();
+    const remote = base();
+    local.focus.sessions.push({ id: "phone-focus", tagId: "law", startedAt: 1, seconds: 1500, mode: "pomodoro", completed: true });
+    remote.focus.sessions.push({ id: "mac-focus", tagId: "project", startedAt: 2, seconds: 2700, mode: "pomodoro", completed: true });
+    const result = mergeProgress(base(), local, remote);
+    expect(result.state.focus.sessions.map((entry) => entry.id).sort()).toEqual(["mac-focus", "phone-focus"]);
+    expect(result.conflicts).toEqual([]);
+  });
+
   it("keeps deletions rather than resurrecting a deleted entry", () => {
     const original = base();
     original.titles = { block: "Old", other: "Before" };

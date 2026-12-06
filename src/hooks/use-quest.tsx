@@ -10,6 +10,7 @@ import {
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import { cloudStore } from "@/lib/quest-cloud";
+import type { FocusData, FocusSession, FocusTag } from "@/lib/focus";
 import { equal, hasProgress, mergeProgress, syncProgress } from "@/lib/quest-sync";
 
 import {
@@ -90,6 +91,11 @@ interface QuestContextValue {
   setReward: (day: string, reward: string) => void;
   addActivity: (day: string, block: Omit<TimeBlock, "id">) => void;
   removeActivity: (day: string, id: string) => void;
+  saveFocusSession: (entry: Omit<FocusSession, "id">, id?: string) => string;
+  removeFocusSession: (id: string) => void;
+  saveFocusTag: (tag: FocusTag) => void;
+  setFocusPreference: (patch: Partial<Pick<FocusData, "autoBreak" | "autoFocus" | "buddy" | "selectedTag">>) => void;
+  markBlock: (day: string, block: TimeBlock, status: "done" | "partial") => void;
   claimReward: (day: string) => void;
   /** Replace all data with a backup; false when the file is not valid. */
   restore: (raw: string) => boolean;
@@ -388,6 +394,41 @@ export function QuestProvider({
       },
       removeActivity(day, id) {
         setState((s) => removeExtraBlock(s, day, id));
+      },
+      saveFocusSession(entry, id) {
+        const sessionId = id ?? newId();
+        setState((s) => ({
+          ...s,
+          focus: {
+            ...s.focus,
+            sessions: id
+              ? s.focus.sessions.map((session) => session.id === id ? { ...entry, id } : session)
+              : [...s.focus.sessions, { ...entry, id: sessionId }],
+          },
+        }));
+        return sessionId;
+      },
+      removeFocusSession(id) {
+        setState((s) => ({ ...s, focus: { ...s.focus, sessions: s.focus.sessions.filter((session) => session.id !== id) } }));
+      },
+      saveFocusTag(tag) {
+        setState((s) => ({
+          ...s,
+          focus: {
+            ...s.focus,
+            tags: s.focus.tags.some((item) => item.id === tag.id)
+              ? s.focus.tags.map((item) => item.id === tag.id ? tag : item)
+              : [...s.focus.tags, tag],
+            selectedTag: tag.id,
+          },
+        }));
+      },
+      setFocusPreference(patch) {
+        setState((s) => ({ ...s, focus: { ...s.focus, ...patch } }));
+      },
+      markBlock(day, block, status) {
+        setState((s) => setBlockStatus(s, day, block, status));
+        toast(status === "done" ? "Block marked done. Lovely work!" : "Block marked partial. Every minute counts!");
       },
       claimReward(day) {
         setState((s) => claimReward(s, day));

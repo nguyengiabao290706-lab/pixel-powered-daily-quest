@@ -117,7 +117,7 @@ function Dashboard() {
             </span>
           </div>
           <p className="mt-1 text-base text-muted-foreground">
-            Done blocks count in full, partial blocks count half.
+            Focus sessions use real minutes. Done blocks without a timer count their planned minutes.
           </p>
         </Panel>
 
