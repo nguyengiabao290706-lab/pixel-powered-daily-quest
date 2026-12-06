@@ -4,8 +4,9 @@
 - [x] Dashboard: weekly chart, subject progress, habit grid, XP and level
 - [x] Stamp Book: calendar, stamps, soft streak with grace tokens
 - [x] Journal: envelopes for daily notes and letters to future me
-- [ ] Replace Journal with a cute Notion-synced Notebook: page tree, search, create/rename/delete, rich block editor, autosave and conflict handling
-- [ ] Default new Notebook pages to the Notion page “Daily Quest Notebook”
+- [x] Replace Journal with a cute Notion-synced Notebook: page tree, search, create/rename/delete, rich block editor, autosave and conflict handling
+- [ ] Default new Notebook pages to “Daily Quest Notebook” once that page is created and shared in Notion (the selector already prefers it)
+- [ ] Grant the user's Daily Quest account the owner role after their first sign-in; no personal account exists yet
 - [x] Schedule: dated plan, classes and exams in one data file
 - [ ] Backup: save and restore everything as a file, so a cleared browser doesn't wipe it
 - [ ] Publish the app

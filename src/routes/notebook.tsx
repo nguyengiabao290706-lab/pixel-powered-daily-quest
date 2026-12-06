@@ -84,8 +84,8 @@ function Notebook() {
           <ChunkyButton color="card" className="mt-5" onClick={() => void pagesQuery.refetch()}><RefreshCw className="size-4" /> Try again</ChunkyButton>
         </div>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-          <div className={cn("chunky bg-folder/80 p-3", p && "hidden lg:block")}>
+        <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+          <div className={cn("chunky min-w-0 overflow-hidden bg-folder/80 p-3", p && "hidden lg:block")}>
             <NotebookShelf pages={pages} selectedId={p} onSelect={select} onCreated={select} />
           </div>
           {p ? (
